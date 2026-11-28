@@ -1,0 +1,26 @@
+{
+  "arch": "mobilevit_s",
+  "weights": "model/best_cassava_model.pth",
+  "num_classes": 5,
+  "classes": [
+    {"id": 0, "code": "CBB", "name": "Cassava Bacterial Blight"},
+    {"id": 1, "code": "CBSD", "name": "Cassava Brown Streak Disease"},
+    {"id": 2, "code": "CGM", "name": "Cassava Green Mottle"},
+    {"id": 3, "code": "CMD", "name": "Cassava Mosaic Disease"},
+    {"id": 4, "code": "HEALTHY", "name": "Healthy"}
+  ],
+  "preprocess": {
+    "input_size": [256, 256],
+    "resize": "bilinear, squash to 256x256 (no crop, aspect ratio NOT preserved)",
+    "color": "RGB",
+    "scale": "pixel / 255.0",
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225],
+    "layout": "NCHW"
+  },
+  "calibration": {
+    "temperature": 1.0,
+    "abstain_threshold": null,
+    "note": "Defaults until ml/calibrate.py is run. Abstain if max calibrated softmax prob < abstain_threshold."
+  }
+}
